@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Model checkpoints, caches, and datasets
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.pkl
+*.m8
+cache/
+checkpoints/
+data/
+outputs/
+logs/
+*.log
+
+# Output artifacts
+predictions.csv
+*.pdf
+*.png
+*.jpg
+
+# Editors & OS
+.vscode/
+.idea/
+.DS_Store

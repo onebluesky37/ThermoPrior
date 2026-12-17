@@ -1,0 +1,45 @@
+{
+  "model": "ThermoPrior",
+  "esm2_model": "facebook/esm2_t33_650M_UR50D",
+  "branches": [
+    "evo",
+    "blind",
+    "blind_030",
+    "struct_010",
+    "struct",
+    "struct_030"
+  ],
+  "branch_descriptions": {
+    "evo": "SeqStruct-WT (ProteinMPNN 0.20 A, dual ESM-2 + MPNN priors)",
+    "blind": "SeqStruct-Context (ProteinMPNN 0.20 A, target-masked, dual ESM-2 + MPNN priors)",
+    "blind_030": "SeqStruct-Context (ProteinMPNN 0.30 A, target-masked, dual ESM-2 + MPNN priors)",
+    "struct_010": "Struct-Only (ProteinMPNN 0.10 A, PLM-free, MPNN prior + 38d backbone geometry)",
+    "struct": "Struct-Only (ProteinMPNN 0.20 A, PLM-free, MPNN prior + 38d backbone geometry)",
+    "struct_030": "Struct-Only (ProteinMPNN 0.30 A, PLM-free, MPNN prior + 38d backbone geometry)"
+  },
+  "architecture": {
+    "flat_dim": 128,
+    "adapter_dropout": 0.50,
+    "head_hidden": 512,
+    "head_dropout": 0.15,
+    "use_geo_all": true,
+    "use_boltz_readout": true,
+    "fix_branch_weights": true
+  },
+  "optimization": {
+    "optimizer": "AdamW",
+    "betas": [0.9, 0.98],
+    "lr": 1e-4,
+    "mpnn_lr": 1e-4,
+    "weight_decay": 2e-3,
+    "epochs": 85,
+    "patience": 25,
+    "seed": 45,
+    "lambda_ens": 0.50,
+    "lambda_corr": 0.30,
+    "lambda_pair": 0.15,
+    "lambda_site": 0.20,
+    "lambda_anc": 0.01,
+    "ema_decay": 0.995
+  }
+}
